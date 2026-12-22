@@ -1,16 +1,17 @@
 
+import json
+import logging
+import os
 from datetime import timedelta
 from pathlib import Path
-from urllib.request import urlopen
 from urllib.parse import urlencode
-import os
-import logging
-import json
+from urllib.request import urlopen
 
 import pendulum
-from airflow.sdk import DAG
 from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG
 
+logger = logging.getLogger(__name__)
 
 PROJECT_DIR = Path(
     os.getenv("CDEBITE_PROJECT_DIR", "/opt/airflow/cdebite")
@@ -53,12 +54,14 @@ def send_failure_alert(context):
             result = json.load(response)
 
         if result["ok"]:
-            logging.info("Telegram failure notification sent.")
+            logger.info("Telegram failure notification sent.")
         else:
-            logging.error("Telegram rejected the notification.")
+            logger.error("Telegram rejected the notification.")
 
-    except Exception as error:
-        logging.error(
+    # Prevent notification errors from propagating.
+    # Log only the error type to protect sensitive credentials.
+    except Exception as error:  # noqa: BLE001
+        logger.error(
             "Telegram notification failed: %s",
             type(error).__name__,
         )

@@ -1,6 +1,5 @@
-from ingestion.snowflake_loader import load_dataset
 from ingestion.snowflake_connection import get_snowflake_connection
-
+from ingestion.snowflake_loader import load_dataset
 
 print("\nTEST 1: Repeatable loading")
 

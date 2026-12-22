@@ -1,7 +1,7 @@
 
 from pathlib import Path
-import pyarrow.parquet as pq
 
+import pyarrow.parquet as pq
 
 datasets = ["app_events", "driver_gps_pings"]
 

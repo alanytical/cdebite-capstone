@@ -1,5 +1,6 @@
 
 import pandas as pd
+
 from ingestion.postgres_ingestion import extract_table, merge_data
 
 df = pd.read_parquet("data/raw/postgres/orders.parquet")

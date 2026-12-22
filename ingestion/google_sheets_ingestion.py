@@ -1,9 +1,10 @@
 
-import pandas as pd
 from pathlib import Path
 
-from ingestion.google_sheets_connection import get_google_sheets_connection
+import pandas as pd
+
 from ingestion.google_sheets_config import SPREADSHEETS
+from ingestion.google_sheets_connection import get_google_sheets_connection
 
 
 def extract_sheet(client, spreadsheet_id):

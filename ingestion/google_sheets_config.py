@@ -1,6 +1,5 @@
 import os
 
-
 SPREADSHEETS = {
     "courier_shifts_incentives": os.environ["SHIFTS_SPREADSHEET_ID"],
     "marketing_campaigns_promos": os.environ["PROMOS_SPREADSHEET_ID"],

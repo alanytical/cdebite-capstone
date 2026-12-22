@@ -1,8 +1,10 @@
+from pathlib import Path
+
 import pandas as pd
 from psycopg2 import sql
+
 from ingestion.postgres_connection import get_postgres_connection
 from ingestion.restore_snapshot import restore_snapshot
-from pathlib import Path
 
 
 def extract_table(table_name, watermark_column=None, watermark=None):

@@ -1,6 +1,6 @@
 from pathlib import Path
-from ingestion.snowflake_connection import get_snowflake_connection
 
+from ingestion.snowflake_connection import get_snowflake_connection
 
 file_path = Path("data/test_snowflake.parquet").resolve()
 

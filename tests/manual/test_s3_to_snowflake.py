@@ -1,6 +1,5 @@
 from ingestion.snowflake_storage import transfer_file
 
-
 row_count = transfer_file(
     s3_key="tests/test_snowflake.parquet",
     stage_folder="numbered_test",

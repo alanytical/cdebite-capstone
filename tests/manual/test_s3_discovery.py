@@ -1,6 +1,5 @@
 from ingestion.s3_discovery import discover_files
 
-
 print("TEST 1: Individual file")
 
 files = discover_files("tests/test_snowflake.parquet")

@@ -1,6 +1,6 @@
 from unittest.mock import patch
-from ingestion.upload_raw_data import upload_raw_data
 
+from ingestion.upload_raw_data import upload_raw_data
 
 with patch("ingestion.upload_raw_data.upload_file") as mock_upload:
 

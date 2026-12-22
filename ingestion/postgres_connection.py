@@ -1,5 +1,6 @@
 
 import psycopg2
+
 from ingestion.credentials import get_postgres_credentials
 
 

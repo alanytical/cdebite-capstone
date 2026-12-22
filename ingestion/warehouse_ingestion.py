@@ -1,10 +1,10 @@
 from uuid import uuid4
 
-from ingestion.snowflake_config import DATASETS
 from ingestion.s3_discovery import discover_files
-from ingestion.snowflake_storage import transfer_file
-from ingestion.snowflake_loader import load_dataset
+from ingestion.snowflake_config import DATASETS
 from ingestion.snowflake_connection import get_snowflake_connection
+from ingestion.snowflake_loader import load_dataset
+from ingestion.snowflake_storage import transfer_file
 
 
 def clean_stage(stage_folder):
