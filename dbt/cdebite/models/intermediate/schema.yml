@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_order_items_summary
+    description: Order-level item quantities and amounts.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_order_payments_summary
+    description: Order-level payment attempt metrics.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_order_refunds_summary
+    description: Order-level support and approved refund metrics.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_order_delivery_metrics
+    description: Order lifecycle durations and status indicators.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_order_commissions
+    description: Historical commission contract matched to each order.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_order_promotions
+    description: Marketing campaign matched to each order.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null

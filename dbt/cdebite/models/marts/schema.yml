@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: dim_restaurants
+    description: Restaurant dimension containing descriptive attributes.
+    columns:
+      - name: restaurant_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_users
+    description: Customer dimension excluding direct contact details.
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_couriers
+    description: Courier dimension containing operational attributes.
+    columns:
+      - name: courier_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: Central order fact table with one row per order.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: restaurant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_restaurants')
+                field: restaurant_id
+
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+
+      - name: courier_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_couriers')
+                field: courier_id
+
+      - name: is_delivered
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+      - name: is_cancelled
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+  - name: fct_courier_shifts
+    description: Courier shift durations and estimated compensation.
+    columns:
+      - name: shift_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_daily_app_engagement
+    description: Daily application engagement by city and platform.
+    columns:
+      - name: event_date
+        data_tests:
+          - not_null
+
+  - name: mart_daily_courier_gps
+    description: Daily courier GPS reporting and movement metrics.
+    columns:
+      - name: ping_date
+        data_tests:
+          - not_null

@@ -1,0 +1,137 @@
+version: 2
+
+models:
+  - name: stg_restaurants
+    description: Cleaned restaurant records.
+    columns:
+      - name: restaurant_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_users
+    description: Cleaned customer records.
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_couriers
+    description: Cleaned courier records.
+    columns:
+      - name: courier_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_orders
+    description: Cleaned food delivery orders.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+
+      - name: restaurant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_restaurants')
+                field: restaurant_id
+
+      - name: courier_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_couriers')
+                field: courier_id
+
+  - name: stg_order_items
+    description: Individual items belonging to orders.
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+  - name: stg_payments
+    description: Payment records and payment attempts.
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+  - name: stg_app_events
+    description: Application activity and user events.
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_driver_gps_pings
+    description: Recorded courier GPS measurements.
+    columns:
+      - name: ping_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_courier_shifts_incentives
+    description: Courier shifts and compensation rates.
+    columns:
+      - name: shift_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_marketing_campaigns_promos
+    description: Marketing campaigns and promotion rules.
+    columns:
+      - name: campaign_promo_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_restaurant_commission_contracts
+    description: Historical restaurant commission agreements.
+    columns:
+      - name: contract_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_support_refunds_disputes
+    description: Customer support tickets and refund records.
+    columns:
+      - name: ticket_id
+        data_tests:
+          - unique
+          - not_null

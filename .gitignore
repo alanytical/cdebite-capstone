@@ -1,0 +1,48 @@
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+secrets/
+credentials.json
+service_account.json
+profiles.yml
+*.p8
+*.pem
+
+# Python virtual environments
+.venv/
+.venv-dbt/
+.venv-airflow/
+
+# Generated Python files
+__pycache__/
+*.pyc
+
+# Terraform runtime files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+
+# Generated dbt files
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Airflow runtime files
+airflow/local/
+airflow/state/
+airflow.db
+simple_auth_manager_passwords.json.generated
+
+# Local data files
+data/
+*.parquet
+*.csv
+
+# Editor configuration
+.vscode/

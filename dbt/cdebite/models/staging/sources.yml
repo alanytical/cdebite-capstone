@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw
+    database: CDEBITE_DB
+    schema: RAW
+
+    tables:
+      # PostgreSQL datasets
+      - name: restaurants
+      - name: users
+      - name: couriers
+      - name: orders
+      - name: order_items
+      - name: payments
+
+      # S3 datasets
+      - name: app_events
+      - name: driver_gps_pings
+
+      # Google Sheets datasets
+      - name: courier_shifts_incentives
+      - name: marketing_campaigns_promos
+      - name: restaurant_commission_contracts
+      - name: support_refunds_disputes

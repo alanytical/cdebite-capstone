@@ -1,0 +1,42 @@
+
+# Git and editor files
+.git/
+.github/
+.vscode/
+
+# Local Python environments
+.venv/
+.venv-dbt/
+.venv-airflow/
+**/__pycache__/
+**/*.pyc
+
+# Credentials and private configuration
+.env
+.env.*
+secrets/
+**/credentials.json
+**/service_account.json
+**/profiles.yml
+**/*.p8
+**/*.pem
+
+# Local data
+data/
+**/*.parquet
+**/*.csv
+
+# Airflow runtime files
+airflow/local/
+airflow/state/
+**/logs/
+**/airflow.db
+**/simple_auth_manager_passwords.json.generated
+
+# Generated dbt files
+**/target/
+**/dbt_packages/
+**/.user.yml
+
+# Terraform files
+terraform/
